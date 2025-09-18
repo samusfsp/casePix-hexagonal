@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  localstack:
+    container_name: localstack
+    image: localstack/localstack:3.0
+    ports:
+      - "4566:4566"            # LocalStack Gateway
+      - "4510-4559:4510-4559"  # External services port range
+    environment:
+      - SERVICES=dynamodb
+      - DEBUG=1
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - HOST_TMP_FOLDER=${TMPDIR:-/tmp/}localstack
+      - PERSISTENCE=1
+      - DEFAULT_REGION=sa-east-1
+      - AWS_DEFAULT_REGION=sa-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_DEFAULT_OUTPUT=json
+      - LAMBDA_EXECUTOR=local
+      - DATA_DIR=/var/lib/localstack/data
+    volumes:
+      - "./localstack_data:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+      - "./entrypoint/init-resources.sh:/etc/localstack/init/ready.d/init-resources.sh"
+    networks:
+      - localstack
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/health"]
+      interval: 10s
+      timeout: 30s
+      retries: 3
+      start_period: 30s
+    entrypoint: ["/bin/sh", "-c", "exec /usr/bin/init_aws_data.sh & /usr/local/bin/docker-entrypoint.sh"]
+
+networks:
+  localstack:
+    name: localstack
+    driver: bridge

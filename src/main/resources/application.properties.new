@@ -1,0 +1,17 @@
+# Configurações do AWS SDK
+aws.region=sa-east-1
+aws.accessKeyId=test
+aws.secretKey=test
+
+# Endpoint do DynamoDB Local (LocalStack)
+aws.dynamodb.endpoint=http://localhost:4566
+
+# Nomes das tabelas do DynamoDB
+dynamodb.tables.clientes=Clientes
+dynamodb.tables.chaves-pix=ChavesPix
+
+# Configurações de logging
+logging.level.root=INFO
+logging.level.com.amazonaws=DEBUG
+logging.level.org.springframework.web=DEBUG
+logging.level.br.com.casePix=DEBUG
