@@ -14,4 +14,5 @@ public interface ChavePixService {
     List<ChavePix> findByClienteIdAndAtivaTrue(UUID clienteId);
     void deleteById(UUID id);
     boolean existsByValorChave(String valorChave);
+    ChavePix criar(ChavePix chavePix);
 }

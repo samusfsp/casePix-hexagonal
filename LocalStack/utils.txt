@@ -1,0 +1,80 @@
+# Comandos CURL para testar a API PIX
+
+# ==================== CLIENTES ====================
+
+# 1. Criar Cliente
+curl -X POST http://localhost:8080/api/clientes \
+  -H "Content-Type: application/json" \
+  -d '{
+    "nomeCorrentista": "João",
+    "sobreNomeCorrentista": "Silva",
+    "cpf/cnpj": "12345678901",
+    "tipoPessoa": "fisica",
+    "tipoConta": "corrente",
+    "numeroAgencia": "0001",
+    "numeroConta": "123456",
+    "chavePix": {
+      "tipoChave": "CPF",
+      "valorChave": "12345678901"
+    }
+  }'
+
+# 2. Buscar Cliente por ID
+curl -X GET http://localhost:8080/api/clientes/SEU_UUID_AQUI
+
+# 3. Listar Todos os Clientes
+curl -X GET http://localhost:8080/api/clientes
+
+# 4. Atualizar Cliente
+curl -X PUT http://localhost:8080/api/clientes/SEU_UUID_AQUI \
+  -H "Content-Type: application/json" \
+  -d '{
+    "nomeCorrentista": "João Atualizado",
+    "sobreNomeCorrentista": "Silva",
+    "cpf/cnpj": "12345678901",
+    "tipoPessoa": "fisica",
+    "tipoConta": "corrente",
+    "numeroAgencia": "0001",
+    "numeroConta": "123456"
+  }'
+
+# 5. Excluir Cliente
+curl -X DELETE http://localhost:8080/api/clientes/SEU_UUID_AQUI
+
+# ==================== CHAVES PIX ====================
+
+# 1. Criar Chave PIX
+curl -X POST http://localhost:8080/api/chaves-pix \
+  -H "Content-Type: application/json" \
+  -d '{
+    "tipoChave": "CPF",
+    "valorChave": "12345678901",
+    "clienteId": "SEU_UUID_DO_CLIENTE_AQUI"
+  }'
+
+# 2. Buscar Chave PIX por ID
+curl -X GET http://localhost:8080/api/chaves-pix/SEU_UUID_AQUI
+
+# 3. Buscar Chave PIX por Valor
+curl -X GET http://localhost:8080/api/chaves-pix/valor/12345678901
+
+# 4. Listar Chaves PIX por Cliente
+curl -X GET http://localhost:8080/api/chaves-pix/cliente/SEU_UUID_DO_CLIENTE_AQUI
+
+# 5. Atualizar Chave PIX
+curl -X PUT http://localhost:8080/api/chaves-pix/SEU_UUID_AQUI \
+  -H "Content-Type: application/json" \
+  -d '{
+    "tipoChave": "EMAIL",
+    "valorChave": "novo@email.com",
+    "clienteId": "SEU_UUID_DO_CLIENTE_AQUI"
+  }'
+
+# 6. Inativar Chave PIX
+curl -X DELETE http://localhost:8080/api/chaves-pix/SEU_UUID_AQUI
+
+# ==================== INSTRUÇÕES ====================
+# 1. Substitua SEU_UUID_AQUI pelo ID real do recurso
+# 2. Substitua SEU_UUID_DO_CLIENTE_AQUI pelo ID real do cliente
+# 3. A porta padrão é 8080 - ajuste se necessário
+# 4. Para ambientes diferentes, substitua localhost pelo endereço do servidor

@@ -21,16 +21,10 @@ public class DynamoDBTablesConfig {
         this.chavesPixTableName = chavesPixTableName;
     }
 
-    /**
-     * @return Nome da tabela de clientes
-     */
     public String getClientesTableName() {
         return clientesTableName;
     }
 
-    /**
-     * @return Nome da tabela de chaves PIX
-     */
     public String getChavesPixTableName() {
         return chavesPixTableName;
     }

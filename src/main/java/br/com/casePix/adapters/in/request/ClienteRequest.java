@@ -1,6 +1,6 @@
 package br.com.casePix.adapters.in.request;
 
-import br.com.casePix.validation.ValorChaveValido;
+//import br.com.casePix.validation.ValorChaveValido;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.Valid;
@@ -10,10 +10,7 @@ import lombok.*;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-/**
- * DTO para requisições de Cliente.
- * Todas as validações são feitas diretamente nas anotações do Bean Validation.
- */
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor

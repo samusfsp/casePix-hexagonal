@@ -62,7 +62,6 @@ public class ClienteServiceImpli implements ClienteService {
     public void deleteById(UUID id) {
         log.info("Removendo cliente: {}", id);
         
-        // Verifica se o cliente existe
         if (!clienteRepository.findById(id).isPresent()) {
             throw new IllegalArgumentException("Cliente não encontrado");
         }
@@ -75,7 +74,6 @@ public class ClienteServiceImpli implements ClienteService {
     public Cliente saveWithChavePix(Cliente cliente, ChavePix chavePix) {
         log.info("Salvando cliente com chave PIX: {} {}", cliente.getNome(), cliente.getSobrenome());
         
-        // Salva o cliente primeiro se for novo
         Cliente clienteSalvo = save(cliente);
         
         // Associa o cliente à chave PIX
@@ -84,7 +82,6 @@ public class ClienteServiceImpli implements ClienteService {
                 .tipoPessoa(clienteSalvo.getTipoPessoa())
                 .build());
         
-        // Salva a chave PIX
         chavePixService.save(chavePix);
         
         // Atualiza a lista de chaves PIX no cliente

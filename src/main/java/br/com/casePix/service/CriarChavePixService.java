@@ -33,13 +33,10 @@ public class CriarChavePixService implements CriarChavePixUseCase {
         Cliente cliente = clienteService.findById(chavePix.getClienteid().getId())
                 .orElseThrow(() -> new IllegalArgumentException("Cliente não encontrado"));
 
-        // Valida o limite de chaves PIX para o cliente
         validationService.validarLimiteChavesPix(cliente);
 
-        // Associa o cliente à chave PIX
         chavePix.setClienteid(cliente);
 
-        // Salva a chave PIX
         ChavePix chaveSalva = chavePixService.save(chavePix);
 
         log.info("Chave PIX criada com sucesso: {}", chaveSalva.getId());

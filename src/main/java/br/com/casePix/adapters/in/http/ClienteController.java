@@ -31,14 +31,11 @@ public class ClienteController {
         Cliente cliente = ClienteRequestMapper.toDomain(request);
         Cliente clienteSalvo;
         
-        // Verifica se há uma chave PIX para ser criada junto
         if (request.getChavePix() != null) {
-            // Define o grupo de validação para quando a chave é criada com o cliente
+
             ChavePixRequest chavePixRequest = request.getChavePix();
             
-            // Converte para domínio e salva
             ChavePix chavePix = ChavePixRequestMapper.toDomain(chavePixRequest);
-            // Garante que o clienteId está nulo para evitar problemas de validação
             chavePix.setClienteid(null);
             clienteSalvo = clienteService.saveWithChavePix(cliente, chavePix);
         } else {

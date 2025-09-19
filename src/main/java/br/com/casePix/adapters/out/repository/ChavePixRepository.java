@@ -59,7 +59,13 @@ public class ChavePixRepository implements ChavePixRepositoryPort {
                 return Optional.empty();
             }
 
-            log.debug("ChavePix encontrada. ID: {}", id);
+            // Verifica se a chave está ativa
+            if (!entity.isAtiva()) {
+                log.debug("ChavePix encontrada mas está inativa. ID: {}", id);
+                return Optional.empty();
+            }
+
+            log.debug("ChavePix ativa encontrada. ID: {}", id);
             return Optional.of(chavePixEntityMapper.toDomain(entity));
         } catch (Exception e) {
             log.error("Erro ao buscar ChavePix por ID: {}. Erro: {}", id, e.getMessage(), e);
@@ -74,10 +80,10 @@ public class ChavePixRepository implements ChavePixRepositoryPort {
             return getTable().scan()
                     .items()
                     .stream()
-                    .filter(entity -> valorChave.equals(entity.getValorChave()))
+                    .filter(entity -> valorChave.equals(entity.getValorChave()) && entity.isAtiva())
                     .findFirst()
                     .map(entity -> {
-                        log.debug("ChavePix encontrada para o valor: {}", valorChave);
+                        log.debug("ChavePix ativa encontrada para o valor: {}", valorChave);
                         return chavePixEntityMapper.toDomain(entity);
                     });
         } catch (Exception e) {
@@ -90,16 +96,16 @@ public class ChavePixRepository implements ChavePixRepositoryPort {
     public List<ChavePix> findByClienteId(UUID clienteId) {
         try {
             String clienteIdStr = clienteId.toString();
-            log.debug("Buscando chaves PIX para o cliente ID: {}", clienteIdStr);
+            log.debug("Buscando chaves PIX ativas para o cliente ID: {}", clienteIdStr);
             
             // TODO: Otimizar com GSI (Global Secondary Index) em produção
             List<ChavePix> chaves = getTable().scan()
                     .items()
                     .stream()
-                    .peek(entity -> log.debug("Verificando entidade - ID: {}, ClienteID: {}", 
-                            entity.getId(), entity.getClienteid()))
+                    .peek(entity -> log.debug("Verificando entidade - ID: {}, ClienteID: {}, Ativa: {}", 
+                            entity.getId(), entity.getClienteid(), entity.isAtiva()))
                     .filter(entity -> {
-                        boolean match = clienteIdStr.equals(entity.getClienteid());
+                        boolean match = clienteIdStr.equals(entity.getClienteid()) && entity.isAtiva();
                         if (match) {
                             log.debug("Match encontrado para cliente ID: {} na chave ID: {}", 
                                     clienteIdStr, entity.getId());
@@ -109,7 +115,7 @@ public class ChavePixRepository implements ChavePixRepositoryPort {
                     .map(chavePixEntityMapper::toDomain)
                     .collect(Collectors.toList());
 
-            log.info("Encontradas {} chaves PIX para o cliente ID: {}", chaves.size(), clienteIdStr);
+            log.info("Encontradas {} chaves PIX ativas para o cliente ID: {}", chaves.size(), clienteIdStr);
             return chaves;
         } catch (Exception e) {
             log.error("Erro ao buscar chaves PIX para o cliente ID: {}. Erro: {}", 
@@ -128,8 +134,16 @@ public class ChavePixRepository implements ChavePixRepositoryPort {
             List<ChavePix> chavesAtivas = getTable().scan()
                     .items()
                     .stream()
-                    .filter(entity -> clienteIdStr.equals(entity.getClienteid()) && 
-                                    entity.isAtiva())
+                    .peek(entity -> log.debug("Verificando entidade - ID: {}, ClienteID: {}, Ativa: {}", 
+                            entity.getId(), entity.getClienteid(), entity.isAtiva()))
+                    .filter(entity -> {
+                        boolean match = clienteIdStr.equals(entity.getClienteid()) && entity.isAtiva();
+                        if (match) {
+                            log.debug("Chave ativa encontrada para o cliente ID: {} na chave ID: {}", 
+                                    clienteIdStr, entity.getId());
+                        }
+                        return match;
+                    })
                     .map(chavePixEntityMapper::toDomain)
                     .collect(Collectors.toList());
 
@@ -154,14 +168,14 @@ public class ChavePixRepository implements ChavePixRepositoryPort {
             boolean exists = getTable().scan()
                     .items()
                     .stream()
-                    .anyMatch(entity -> valorChave.equals(entity.getValorChave()));
+                    .anyMatch(entity -> valorChave.equals(entity.getValorChave()) && entity.isAtiva());
 
-            log.debug("Verificação de existência para valorChave '{}': {}", valorChave, exists);
+            log.debug("Verificação de existência para valorChave ativa '{}': {}", valorChave, exists);
             return exists;
         } catch (Exception e) {
-            log.error("Erro ao verificar existência da chave: {}. Erro: {}", 
+            log.error("Erro ao verificar existência da chave ativa: {}. Erro: {}", 
                     valorChave, e.getMessage(), e);
-            throw new RuntimeException("Falha ao verificar existência da chave", e);
+            throw new RuntimeException("Falha ao verificar existência da chave ativa", e);
         }
     }
 
@@ -177,10 +191,7 @@ public class ChavePixRepository implements ChavePixRepositoryPort {
         }
     }
 
-    /**
-     * Obtém a referência para a tabela DynamoDB.
-     * @return Instância de DynamoDbTable para a tabela de ChavePix
-     */
+
     private DynamoDbTable<ChavePixEntity> getTable() {
         try {
             return dynamoDbEnhancedClient.table(tableName, TableSchema.fromBean(ChavePixEntity.class));

@@ -48,8 +48,6 @@ public class ClienteRepository implements ClienteRepositoryPort {
 
     @Override
     public Optional<Cliente> findByDocumento(String documento) {
-        // Esta é uma implementação básica. Em um cenário real, você precisaria de um GSI para consultar por documento
-        // já que o documento não é a chave de partição
         return getTable().scan()
             .items()
             .stream()
