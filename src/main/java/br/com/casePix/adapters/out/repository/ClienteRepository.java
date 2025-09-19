@@ -1,8 +1,6 @@
 package br.com.casePix.adapters.out.repository;
 
 import br.com.casePix.adapters.out.entity.ClienteEntity;
-import static br.com.casePix.adapters.out.mapper.ClienteEntityMapper.*;
-
 import br.com.casePix.adapters.out.mapper.ClienteEntityMapper;
 import br.com.casePix.config.DynamoDBTablesConfig;
 import br.com.casePix.domain.Cliente;
@@ -17,6 +15,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
+
+import static br.com.casePix.adapters.out.mapper.ClienteEntityMapper.toDomain;
+import static br.com.casePix.adapters.out.mapper.ClienteEntityMapper.toEntity;
 
 @Repository
 public class ClienteRepository implements ClienteRepositoryPort {

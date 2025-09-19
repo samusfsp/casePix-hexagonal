@@ -1,12 +1,11 @@
 package br.com.casePix.ports.in;
 
+import br.com.casePix.domain.ChavePix;
 import br.com.casePix.domain.Cliente;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-
-import br.com.casePix.domain.ChavePix;
 
 public interface ClienteService {
     Cliente save(Cliente cliente);

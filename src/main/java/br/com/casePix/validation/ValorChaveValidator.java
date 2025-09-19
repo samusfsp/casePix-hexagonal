@@ -6,8 +6,6 @@ import br.com.casePix.adapters.in.request.ChavePixRequest;
 import br.com.casePix.domain.enums.TipoChaveEnum;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
-import org.hibernate.validator.constraints.br.CNPJ;
-import org.springframework.util.StringUtils;
 
 import java.util.regex.Pattern;
 

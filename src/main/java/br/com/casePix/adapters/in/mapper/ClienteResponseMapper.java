@@ -1,11 +1,12 @@
 package br.com.casePix.adapters.in.mapper;
 
-import br.com.casePix.adapters.in.response.ClienteResponse;
 import br.com.casePix.adapters.in.response.ChavePixResponse;
-import br.com.casePix.domain.Cliente;
+import br.com.casePix.adapters.in.response.ClienteResponse;
 import br.com.casePix.domain.ChavePix;
-import java.util.stream.Collectors;
+import br.com.casePix.domain.Cliente;
+
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class ClienteResponseMapper {
 

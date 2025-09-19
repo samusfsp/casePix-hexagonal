@@ -1,15 +1,14 @@
 package br.com.casePix.service;
 
 import br.com.casePix.domain.ChavePix;
-import br.com.casePix.domain.Cliente;
 import br.com.casePix.ports.in.ChavePixService;
 import br.com.casePix.ports.out.ChavePixRepositoryPort;
 import br.com.casePix.ports.out.ClienteRepositoryPort;
 import br.com.casePix.service.validation.ChavePixValidationService;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import jakarta.transaction.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
